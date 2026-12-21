@@ -14,6 +14,7 @@
   --curva: #83ab9c;
   --capim: #143c31;
   --capim-claro: #7fb39c;
+  --haste: #5f9080;
   --tinta: #14211e;
   --suave: #47605a;
   --fundo: #f1f6f4;
@@ -48,6 +49,7 @@
   --curva: #255057;
   --capim: #071719;
   --capim-claro: #3f7c72;
+  --haste: #5fa394;
   --tinta: #eaf3f0;
   --suave: #a9c2bc;
   --fundo: #0c1d21;
@@ -71,7 +73,7 @@
   :root:not([data-tema="dia"]) {
     color-scheme: dark;
     --ceu: #16303a; --astro: #f3dfb0; --nuvem: #254651; --serra-1: #1d4147; --serra-2: #14333a; --serra-3: #0e262b;
-    --curva: #255057; --capim: #071719; --capim-claro: #3f7c72; --tinta: #eaf3f0; --suave: #a9c2bc; --fundo: #0c1d21;
+    --curva: #255057; --capim: #071719; --capim-claro: #3f7c72; --haste: #5fa394; --tinta: #eaf3f0; --suave: #a9c2bc; --fundo: #0c1d21;
     --folha: #132a2f; --risco: #2a474c; --coral: #ff6a50; --botao: #f3dfb0; --botao-texto: #14211e; --critico: #ff8c78;
     --alto: #ffb068; --medio: #e3cc62; --baixo: #96c3d3; --pena: #6f746f; --pena-risca: #93988f; --cabeca: #8c9a9e;
     --preto: #050d0f; --branco: #eef3f1; --barriga: #b9c8c5;
@@ -179,13 +181,13 @@ h1 { font-weight: 900; font-size: clamp(62px, 8.6vw, 142px); line-height: 0.82; 
 
 .mapa { margin: 40px 0 30px; }
 .mapa figcaption { color: var(--suave); font-size: 16px; }
-.hastes { display: flex; align-items: flex-end; gap: 0; height: 250px; overflow-x: auto; overflow-y: hidden; border-bottom: 5px solid var(--serra-3); }
+.hastes { display: flex; align-items: flex-end; gap: 0; height: 250px; overflow-x: auto; overflow-y: hidden; border-bottom: 5px solid var(--haste); }
 .haste { flex: 1 0 44px; max-width: 124px; height: 100%; padding: 0; border: 0; background: none; border-radius: 10px 10px 0 0; }
 .haste svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .haste:hover, .haste[aria-pressed="true"] { background: color-mix(in srgb, var(--serra-1) 34%, transparent); }
 .haste:focus-visible { outline-offset: -4px; }
-.haste path { fill: none; stroke: var(--serra-2); stroke-width: 3.5; stroke-linecap: round; }
-.haste .folha { fill: var(--serra-2); stroke: none; }
+.haste path { fill: none; stroke: var(--haste); stroke-width: 3.5; stroke-linecap: round; }
+.haste .folha { fill: var(--haste); stroke: none; }
 .haste ellipse { stroke: var(--fundo); stroke-width: 1.6; }
 .haste g { transform-origin: 50% 100%; animation: brota 0.6s cubic-bezier(0.2, 1.2, 0.4, 1) backwards; }
 @keyframes brota { from { transform: scaleY(0); } }
