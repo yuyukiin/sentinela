@@ -1,0 +1,217 @@
+{
+  "niveis": ["critico", "alto", "medio", "baixo"],
+  "ddds": "11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99",
+  "regras": [
+    {
+      "id": "chave-privada",
+      "nome": "Chave privada",
+      "grupo": "credencial",
+      "nivel": "critico",
+      "padrao": "-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----",
+      "mascara": [64, 0],
+      "conselho": "Troque o par de chaves em todos os servidores que confiam nele. Tirar o arquivo do ar não basta."
+    },
+    {
+      "id": "banco-com-senha",
+      "nome": "Conexão de banco com senha",
+      "grupo": "credencial",
+      "nivel": "critico",
+      "padrao": "(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\\+srv)?|redis|amqps?|mssql|sqlserver)://[^\\s:/@\"'<>`]*:([^\\s/@\"'<>`]{3,})@[^\\s\"'<>`]+",
+      "mascara": [0, 0],
+      "conselho": "Troque a senha do banco agora, confira os acessos recentes e leve a conexão para o servidor."
+    },
+    {
+      "id": "aws",
+      "nome": "Chave de acesso da AWS",
+      "grupo": "credencial",
+      "nivel": "critico",
+      "padrao": "(?<![A-Za-z0-9])(?:AKIA|ASIA)[A-Z0-9]{16}(?![A-Za-z0-9])",
+      "mascara": [4, 4],
+      "conselho": "Desative a chave no IAM, confira o CloudTrail e gere outra fora do código público."
+    },
+    {
+      "id": "stripe",
+      "nome": "Chave secreta da Stripe",
+      "grupo": "credencial",
+      "nivel": "critico",
+      "padrao": "(?<![A-Za-z0-9])(?:sk|rk)_live_[A-Za-z0-9]{16,}",
+      "mascara": [8, 4],
+      "conselho": "Gere outra chave no painel da Stripe. Só a chave publicável (pk_) pode ir para o navegador."
+    },
+    {
+      "id": "github",
+      "nome": "Token do GitHub",
+      "grupo": "credencial",
+      "nivel": "critico",
+      "padrao": "(?<![A-Za-z0-9])(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,})",
+      "mascara": [4, 4],
+      "conselho": "Revogue o token em Settings, Developer settings, e confira o que ele alcançava."
+    },
+    {
+      "id": "ia",
+      "nome": "Chave de API de IA",
+      "grupo": "credencial",
+      "nivel": "critico",
+      "padrao": "(?<![A-Za-z0-9_-])sk-(?:ant-|proj-|svcacct-)?[A-Za-z0-9_-]{32,}",
+      "validador": "segredo",
+      "mascara": [6, 4],
+      "conselho": "Revogue a chave no painel do provedor e faça as chamadas pelo seu servidor."
+    },
+    {
+      "id": "slack",
+      "nome": "Token do Slack",
+      "grupo": "credencial",
+      "nivel": "critico",
+      "padrao": "(?<![A-Za-z0-9])xox[abeoprs]-[A-Za-z0-9-]{16,}",
+      "mascara": [5, 4],
+      "conselho": "Revogue o token no painel do app do Slack e instale o app de novo."
+    },
+    {
+      "id": "sendgrid",
+      "nome": "Chave do SendGrid",
+      "grupo": "credencial",
+      "nivel": "critico",
+      "padrao": "(?<![A-Za-z0-9])SG\\.[A-Za-z0-9_-]{16,}\\.[A-Za-z0-9_-]{16,}",
+      "mascara": [3, 4],
+      "conselho": "Apague a chave no SendGrid. Com ela, qualquer pessoa envia e-mail em seu nome."
+    },
+    {
+      "id": "webhook",
+      "nome": "Endereço de webhook",
+      "grupo": "credencial",
+      "nivel": "alto",
+      "padrao": "https://(?:hooks\\.slack\\.com/services|(?:discord|discordapp)\\.com/api/webhooks)/[A-Za-z0-9/_-]{16,}",
+      "mascara": [30, 4],
+      "conselho": "Apague este webhook e crie outro. Quem tem o endereço consegue publicar no seu canal."
+    },
+    {
+      "id": "google-segredo",
+      "nome": "Segredo OAuth do Google",
+      "grupo": "credencial",
+      "nivel": "critico",
+      "padrao": "(?<![A-Za-z0-9])GOCSPX-[A-Za-z0-9_-]{20,}",
+      "mascara": [7, 4],
+      "conselho": "Gere outro segredo no Google Cloud e guarde só no servidor."
+    },
+    {
+      "id": "telegram",
+      "nome": "Token de bot do Telegram",
+      "grupo": "credencial",
+      "nivel": "alto",
+      "padrao": "(?<![A-Za-z0-9:])\\d{8,10}:AA[A-Za-z0-9_-]{33}(?![A-Za-z0-9_-])",
+      "mascara": [4, 4],
+      "conselho": "Use /revoke no BotFather para trocar o token."
+    },
+    {
+      "id": "google-api",
+      "nome": "Chave de API do Google",
+      "grupo": "credencial",
+      "nivel": "medio",
+      "padrao": "(?<![A-Za-z0-9])AIza[A-Za-z0-9_-]{35}(?![A-Za-z0-9_-])",
+      "mascara": [4, 4],
+      "conselho": "Mapas e Firebase usam esta chave no navegador mesmo. Confira se ela está restrita ao seu domínio e às APIs certas."
+    },
+    {
+      "id": "jwt",
+      "nome": "Token JWT",
+      "grupo": "credencial",
+      "nivel": "medio",
+      "padrao": "(?<![A-Za-z0-9])eyJ[A-Za-z0-9_-]{8,}\\.eyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{16,}",
+      "mascara": [6, 4],
+      "conselho": "Veja se o token ainda vale e o que ele libera. Se for de um usuário, encerre a sessão dele."
+    },
+    {
+      "id": "segredo-no-codigo",
+      "nome": "Senha ou segredo no código",
+      "grupo": "credencial",
+      "nivel": "alto",
+      "padrao": "(?:senha|password|passwd|secret|segredo|token|api[_-]?key|access[_-]?key|client[_-]?secret)[\"']?\\s*[:=]\\s*[\"'`]([^\"'`\\s]{8,200})[\"'`]",
+      "ignora_caixa": true,
+      "validador": "segredo",
+      "mascara": [2, 2],
+      "conselho": "Troque o valor e leve para uma variável de ambiente no servidor. Tudo que chega ao navegador é público."
+    },
+    {
+      "id": "cartao",
+      "nome": "Número de cartão",
+      "grupo": "pessoal",
+      "nivel": "critico",
+      "padrao": "(?<![\\w.,-])(?:4\\d{3}|5[1-5]\\d{2}|2[2-7]\\d{2}|3[47]\\d{2}|6\\d{3})(?:([ -])\\d{4}\\1\\d{4}\\1\\d{4}|\\d{11,12})(?![\\w.,-]\\d|\\w)",
+      "validador": "luhn",
+      "inteiro": true,
+      "mascara": [0, 4],
+      "conselho": "Tire do ar e avise a administradora. Número de cartão não pode ficar em página pública."
+    },
+    {
+      "id": "cpf",
+      "nome": "CPF",
+      "grupo": "pessoal",
+      "nivel": "alto",
+      "padrao": "(?<![\\d.,/-])\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}(?![\\d-])",
+      "validador": "cpf",
+      "mascara": [3, 2],
+      "conselho": "Tire o documento da página e peça a remoção do cache nos buscadores. Avalie avisar o titular, como pede a LGPD."
+    },
+    {
+      "id": "cpf",
+      "nome": "CPF",
+      "grupo": "pessoal",
+      "nivel": "alto",
+      "padrao": "cpf[^\\d\\n]{0,24}(\\d{11})(?!\\d)",
+      "ignora_caixa": true,
+      "validador": "cpf",
+      "mascara": [3, 2],
+      "conselho": "Tire o documento da página e peça a remoção do cache nos buscadores. Avalie avisar o titular, como pede a LGPD."
+    },
+    {
+      "id": "nascimento",
+      "nome": "Data de nascimento",
+      "grupo": "pessoal",
+      "nivel": "medio",
+      "padrao": "(?:nascimento|nascid[oa] em|data_?nasc|birth_?date|birthday)[^\\d\\n]{1,24}(\\d{2}/\\d{2}/\\d{4}|\\d{4}-\\d{2}-\\d{2})(?!\\d)",
+      "ignora_caixa": true,
+      "mascara": [0, 0],
+      "conselho": "Junto com nome ou CPF, a data de nascimento facilita fraude. Publique só se for mesmo necessário."
+    },
+    {
+      "id": "cnpj",
+      "nome": "CNPJ",
+      "grupo": "contato",
+      "nivel": "baixo",
+      "padrao": "(?<![\\d.,/-])\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2}(?![\\d-])",
+      "validador": "cnpj",
+      "mascara": [2, 2],
+      "conselho": "CNPJ é dado público. Confira só se é o da sua empresa e não o de um cliente."
+    },
+    {
+      "id": "telefone",
+      "nome": "Telefone",
+      "grupo": "contato",
+      "nivel": "baixo",
+      "padrao": "(?<![\\w.,/-])(?:\\+?55[ .-]?)?\\([1-9]\\d\\)[ .-]?(?:9[ .-]?\\d{4}|[2-5]\\d{3})[ .-]?\\d{4}(?![\\d-])",
+      "validador": "ddd",
+      "mascara": [5, 2],
+      "conselho": "Se for o contato oficial, tudo bem. Se for de uma pessoa, tire da página."
+    },
+    {
+      "id": "telefone",
+      "nome": "Telefone",
+      "grupo": "contato",
+      "nivel": "baixo",
+      "padrao": "(?:tel:|wa\\.me/|phone=|\\+)\\+?(55[ .-]?[1-9]\\d[ .-]?(?:9[ .-]?\\d{4}|[2-5]\\d{3})[ .-]?\\d{4})(?!\\d)",
+      "validador": "ddd",
+      "mascara": [4, 2],
+      "conselho": "Se for o contato oficial, tudo bem. Se for de uma pessoa, tire da página."
+    },
+    {
+      "id": "email",
+      "nome": "E-mail",
+      "grupo": "contato",
+      "nivel": "baixo",
+      "padrao": "(?<![A-Za-z0-9._%+/@-])[A-Za-z0-9][A-Za-z0-9._%+-]{0,63}@(?:[A-Za-z0-9-]{1,63}\\.){1,4}[A-Za-z]{2,24}(?![A-Za-z0-9@])",
+      "validador": "email",
+      "mascara": [1, 0],
+      "conselho": "Se for o contato oficial, tudo bem. E-mail pessoal exposto vira alvo de spam e golpe."
+    }
+  ]
+}

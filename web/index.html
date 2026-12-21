@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sentinela: dados sensíveis expostos no seu site</title>
+    <meta
+      name="description"
+      content="Mande o link do seu site e receba um relatório dos dados sensíveis expostos: CPF, e-mail, telefone, senhas e chaves de API."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fontes/league-spartan.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="estilo.css" />
+    <script>
+      try {
+        const tema = localStorage.getItem("sentinela-tema");
+        if (tema) document.documentElement.dataset.tema = tema;
+      } catch {}
+    </script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="pular" href="#url">Ir para o campo de link</a>
+
+    <header class="topo">
+      <a class="marca" href="#inicio"><img src="favicon.svg" alt="" width="34" height="34" />Sentinela</a>
+      <nav aria-label="Principal">
+        <a href="#procura">O que ele procura</a>
+        <a href="#computador">Usar no computador</a>
+        <a class="volta" href="https://yuyukiin.github.io/#projetos">Portfólio</a>
+        <button type="button" id="tema" aria-label="Trocar entre dia e noite">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="campo" id="inicio">
+        <svg class="paisagem" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <circle class="astro" cx="1130" cy="330" r="250" />
+          <g class="nuvens">
+            <path d="M1290 150h270M1220 172h250M1400 194h200" />
+            <path d="M790 118h150M740 140h160" />
+          </g>
+          <path class="serra-1" d="M0 600C180 540 330 540 520 590 700 636 860 560 1060 552 1260 544 1420 600 1600 570V900H0Z" />
+          <path class="serra-2" d="M0 690C220 620 420 640 640 684 860 728 1040 640 1250 636 1400 634 1500 664 1600 650V900H0Z" />
+          <g class="curvas">
+            <path d="M0 716C220 646 420 666 640 710 860 754 1040 666 1250 662 1400 660 1500 690 1600 676" />
+            <path d="M0 742C220 672 420 692 640 736 860 780 1040 692 1250 688 1400 686 1500 716 1600 702" />
+          </g>
+          <path class="serra-3" d="M0 790C260 730 520 760 800 780 1080 800 1320 716 1600 744V900H0Z" />
+        </svg>
+
+        <svg class="ave" id="ave" viewBox="0 0 760 800" role="img" aria-label="Um quero-quero de pé no campo, olhando para o texto">
+          <defs>
+            <clipPath id="corte-corpo"><path id="contorno-corpo" d="M206 262C158 330 164 442 252 500 344 560 492 530 668 452 590 402 500 330 420 286 368 256 336 240 312 214Z" /></clipPath>
+            <clipPath id="corte-asa"><path d="M322 292C420 270 540 344 700 462 560 490 424 486 350 424 298 380 288 322 322 292Z" /></clipPath>
+            <clipPath id="corte-aberta"><path d="M0 0C-16 -120 34 -260 170 -372 196 -250 190 -110 96 16Z" /></clipPath>
+          </defs>
+
+          <g class="grito">
+            <path d="M92 150A110 110 0 0 0 92 300" />
+            <path d="M58 122A156 156 0 0 0 58 328" />
+            <path d="M24 94A202 202 0 0 0 24 356" />
+          </g>
+
+          <g class="pernas">
+            <path d="M352 520 346 612 356 740" />
+            <path d="M404 514 428 610 410 740" />
+            <circle cx="346" cy="612" r="8" /><circle cx="428" cy="610" r="8" />
+            <path class="dedos" d="M356 740 312 750M356 740 340 758M356 740 382 752M410 740 366 750M410 740 394 758M410 740 436 752" />
+          </g>
+
+          <g class="aberta tras">
+            <g transform="translate(452 368) rotate(34)"><g clip-path="url(#corte-aberta)">
+              <path class="bronze" d="M-40 40H220V-400H-40Z" />
+              <path class="branco" d="M-40 -96 220 -170V-240L-40 -160Z" />
+              <path class="preto" d="M-40 -160 220 -240V-400H-40Z" />
+            </g></g>
+          </g>
+
+          <g class="corpo">
+            <path class="cauda" d="M600 436 742 470 730 492 620 482Z" />
+            <path class="cauda-ponta" d="M690 457 742 470 730 492 676 486Z" />
+            <g clip-path="url(#corte-corpo)">
+              <path class="branco" d="M100 180H760V600H100Z" />
+              <path class="barriga" d="M200 560C330 580 520 540 690 452V620H200Z" />
+              <path class="preto" d="M120 200H340C330 270 326 330 300 384 268 420 210 416 150 380Z" />
+              <path class="dorso" d="M300 220C440 250 580 360 680 440V470C560 462 430 440 360 392 326 366 312 320 300 220Z" />
+              <path class="nuca" d="M296 200H380C400 240 404 280 396 316 370 334 336 340 318 330 304 300 300 250 296 200Z" />
+            </g>
+            <g class="fechada">
+              <g clip-path="url(#corte-asa)">
+                <path class="dorso" d="M270 240H720V520H270Z" />
+                <path class="bronze" d="M280 260C350 250 420 290 462 330 420 372 350 372 296 340Z" />
+                <path class="roxo" d="M300 330C360 372 430 366 478 344L506 370C440 408 360 408 306 372Z" />
+                <g class="riscas"><path d="M330 414C430 440 560 420 700 440" /><path d="M340 432C440 458 560 440 700 452" /><path d="M360 450C450 474 570 460 700 464" /></g>
+                <path class="preto" d="M560 372 720 470 700 500 540 478C590 450 590 410 560 372Z" />
+                <path class="fio-branco" d="M548 374C578 410 576 448 528 480" />
+              </g>
+              <path class="esporao" d="M306 372 268 392 302 396Z" />
+            </g>
+          </g>
+
+          <g class="cabeca" id="cabeca">
+            <path class="preto penacho" d="M300 170C370 158 430 128 484 78 460 148 396 192 312 204Z" />
+            <path class="preto penacho fino" d="M304 182C372 180 424 166 476 138 440 184 380 210 314 214Z" />
+            <circle class="cinza" cx="262" cy="206" r="70" />
+            <path class="preto" d="M262 136C206 136 188 176 190 212 192 250 206 268 206 268L276 276C252 262 236 244 234 214 232 180 244 156 262 136Z" />
+            <path class="branco" d="M262 136C244 156 232 180 234 214 236 244 248 256 262 267L268 264C254 250 246 234 244 212 242 180 254 156 274 138Z" />
+            <g class="bico">
+              <path class="de-cima" d="M200 186 84 214 196 218Z" />
+              <path class="de-baixo" d="M196 214 92 216 200 236Z" />
+              <path class="ponta de-cima" d="M118 205.8 84 214 118 215.300Z" />
+            </g>
+            <circle class="anel" cx="236" cy="196" r="21" />
+            <circle class="preto" cx="234" cy="196" r="10.5" />
+            <circle class="branco" cx="230" cy="192" r="3.6" />
+          </g>
+
+          <g class="aberta frente">
+            <g transform="translate(408 392) rotate(2)"><g clip-path="url(#corte-aberta)">
+              <path class="dorso" d="M-40 40H220V-400H-40Z" />
+              <path class="bronze" d="M-40 40H220V-30L-40 -80Z" />
+              <path class="branco" d="M-40 -96 220 -170V-240L-40 -160Z" />
+              <path class="preto" d="M-40 -160 220 -240V-400H-40Z" />
+              <g class="riscas"><path d="M-20 -70 200 -140" /><path d="M-20 -84 200 -154" /></g>
+            </g><path class="esporao" d="M-4 -60 -44 -76 -8 -84Z" /></g>
+          </g>
+        </svg>
+
+        <div class="chamada">
+          <h1>Se vazou,<br />ele grita.</h1>
+          <p>
+            Mande o link do seu site. O Sentinela lê as páginas e os scripts e aponta CPF, e-mail,
+            telefone, senha e chave de API que ficaram expostos.
+          </p>
+          <form id="formulario" novalidate>
+            <label class="so-leitor" for="url">Link do site</label>
+            <div class="linha-url">
+              <input id="url" name="url" inputmode="url" autocomplete="url" spellcheck="false" autocapitalize="off" placeholder="meusite.com.br" aria-describedby="recado" />
+              <button type="submit" id="varrer">Varrer</button>
+            </div>
+            <label class="aceite"><input type="checkbox" id="autorizado" /> O site é meu ou tenho autorização para testar</label>
+            <p id="recado" class="recado" role="status"></p>
+          </form>
+          <p class="atalhos">
+            Sem um site à mão?
+            <button type="button" id="exemplo">Varra o site de exemplo</button> ou
+            <button type="button" id="abrir-colar">cole um código</button>.
+          </p>
+        </div>
+
+        <canvas class="capim" id="capim" aria-hidden="true"></canvas>
+      </section>
+
+      <section class="relatorio" id="relatorio" hidden aria-labelledby="veredito">
+        <div class="cabeca-relatorio">
+          <div>
+            <p class="alvo" id="alvo"></p>
+            <h2 id="veredito" tabindex="-1" aria-live="polite"></h2>
+            <p id="resumo"></p>
+          </div>
+          <div class="exporta" id="exporta" hidden>
+            <button type="button" data-exporta="json">Baixar JSON</button>
+            <button type="button" data-exporta="csv">Baixar CSV</button>
+            <button type="button" data-exporta="pdf">Imprimir</button>
+          </div>
+          <button type="button" id="parar" class="parar">Parar</button>
+        </div>
+
+        <figure class="mapa" id="mapa">
+          <figcaption>Cada haste é um arquivo lido. As sementes são os achados. Toque em uma haste para filtrar.</figcaption>
+          <div class="hastes" id="hastes" role="group" aria-label="Arquivos lidos"></div>
+        </figure>
+
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por nível"></div>
+        <p class="filtro-pagina" id="filtro-pagina" hidden></p>
+        <ol class="achados" id="achados"></ol>
+        <details class="fora" id="fora" hidden>
+          <summary></summary>
+          <ul></ul>
+        </details>
+      </section>
+
+      <section class="procura" id="procura">
+        <h2>O que ele procura</h2>
+        <div class="niveis">
+          <article data-nivel="critico"><h3>Crítico</h3><p>Dá acesso direto a algo seu. Resolva hoje.</p><ul><li>Senha de banco de dados</li><li>Chaves da AWS, Stripe, GitHub e de IA</li><li>Chave privada</li><li>Número de cartão</li></ul></article>
+          <article data-nivel="alto"><h3>Alto</h3><p>Expõe uma pessoa ou abre caminho.</p><ul><li>CPF, com dígito verificador conferido</li><li>Senha escrita no código</li><li>Webhook do Slack e do Discord</li></ul></article>
+          <article data-nivel="medio"><h3>Médio</h3><p>Depende do contexto. Vale olhar.</p><ul><li>Data de nascimento</li><li>Token JWT</li><li>Chave de API do Google</li></ul></article>
+          <article data-nivel="baixo"><h3>Baixo</h3><p>Costuma ser contato publicado de propósito.</p><ul><li>E-mail</li><li>Telefone</li><li>CNPJ</li></ul></article>
+        </div>
+        <div class="cuidados">
+          <p><strong>O relatório não vaza de novo.</strong> Todo valor aparece mascarado, na tela e nos arquivos baixados.</p>
+          <p><strong>Ele só lê o que é público.</strong> Segue os links do próprio site, obedece ao robots.txt e não testa senha nem chave.</p>
+          <p><strong>Menos alarme falso.</strong> CPF, CNPJ e cartão passam pelo cálculo do dígito. Senhas passam por um teste de aleatoriedade.</p>
+        </div>
+      </section>
+
+      <section class="computador" id="computador">
+        <div>
+          <h2>Qualquer site, no seu computador</h2>
+          <p>
+            O navegador só deixa esta página ler sites que liberam o acesso, como os do GitHub Pages.
+            Com o Sentinela instalado, a leitura é feita pelo Python e vale para qualquer site público.
+          </p>
+          <a class="codigo" href="https://github.com/yuyukiin/sentinela">Ver o código</a>
+        </div>
+        <pre tabindex="0"><code><i># instala</i>
+pip install git+https://github.com/yuyukiin/sentinela
+
+<i># abre esta mesma página em http://localhost:8000</i>
+sentinela --servidor
+
+<i># ou direto no terminal, com relatório em CSV</i>
+sentinela meusite.com.br --autorizado --saida relatorio.csv</code></pre>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>O quero-quero faz o ninho no chão e grita quando alguém chega perto. Daí a ideia.</p>
+      <p>Feito por <a href="https://yuyukiin.github.io/">Yuri Alexander</a></p>
+    </footer>
+
+    <dialog id="colar" aria-labelledby="t-colar">
+      <form method="dialog">
+        <h2 id="t-colar">Cole um código</h2>
+        <p>HTML, JavaScript, JSON ou qualquer texto. A leitura acontece aqui no navegador, nada é enviado.</p>
+        <label class="so-leitor" for="texto">Código</label>
+        <textarea id="texto" rows="12" spellcheck="false" autocapitalize="off"></textarea>
+        <div class="acoes">
+          <button value="cancelar" formnovalidate>Cancelar</button>
+          <button value="varrer" class="forte">Procurar</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sentinela"
+version = "1.0.0"
+description = "Varre um site próprio ou autorizado e aponta dados sensíveis expostos, por nível de risco."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Yuri Alexander" }]
+dependencies = ["httpx>=0.27", "fastapi>=0.111", "uvicorn>=0.30"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "hypothesis>=6", "ruff>=0.6", "mypy>=1.10"]
+
+[project.scripts]
+sentinela = "sentinela.interfaces.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sentinela"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"web" = "sentinela/web"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "ASYNC"]
+ignore = ["RUF001", "RUF002", "RUF003", "SIM905"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["sentinela"]
+
+[tool.mypy]
+strict = true
+packages = ["sentinela"]
+mypy_path = "src"

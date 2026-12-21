@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: sentinela
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/saude
+    envVars:
+      - key: SENTINELA_PUBLICO
+        value: "1"
