@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import time
-from collections.abc import AsyncIterator
+import zlib
+from collections.abc import AsyncGenerator
 from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urljoin, urlsplit, urlunsplit
@@ -32,6 +33,7 @@ class Limites:
     prazo: float = 15.0
     duracao: float = 90.0
     permite_local: bool = False
+    portas: frozenset[int] | None = None  # None libera todas
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,13 +82,24 @@ class _Navegador:
     def __init__(self, limites: Limites) -> None:
         self._limites = limites
         self._cliente = httpx.AsyncClient(
-            timeout=limites.prazo, headers={"User-Agent": AGENTE}, trust_env=False
+            timeout=limites.prazo,
+            headers={
+                "User-Agent": AGENTE,
+                "Accept": "text/html,*/*;q=0.8",
+                "Accept-Encoding": "gzip",
+            },
+            trust_env=False,
         )
 
     async def fecha(self) -> None:
         await self._cliente.aclose()
 
     async def busca(self, url: str, fixa: tuple[str, str, int | None] | None = None) -> _Resposta:
+        # O prazo do cliente vale por leitura; este vale para a resposta inteira.
+        async with asyncio.timeout(self._limites.prazo * 2):
+            return await self._segue(url, fixa)
+
+    async def _segue(self, url: str, fixa: tuple[str, str, int | None] | None) -> _Resposta:
         for _ in range(5):
             async with self._abre(await self._pedido(url)) as resposta:
                 destino = resposta.headers.get("location")
@@ -104,6 +117,8 @@ class _Navegador:
     async def _pedido(self, url: str) -> httpx.Request:
         endereco = httpx.URL(url)
         porta = endereco.port or (443 if endereco.scheme == "https" else 80)
+        if self._limites.portas and porta not in self._limites.portas:
+            raise DestinoProibido("só leio sites nas portas 80 e 443")
         ip = await resolve(endereco.host, porta, self._limites.permite_local)
         return self._cliente.build_request(
             "GET",
@@ -116,13 +131,21 @@ class _Navegador:
         return _Aberta(self._cliente, pedido)
 
     async def _le(self, resposta: httpx.Response) -> bytes:
-        partes, total = [], 0
-        async for parte in resposta.aiter_bytes():
-            partes.append(parte)
-            total += len(parte)
-            if total >= self._limites.bytes_por_pagina:
+        """Lê até o limite. A descompressão também para nele, contra arquivos-bomba."""
+        limite = self._limites.bytes_por_pagina
+        codificacao = resposta.headers.get("content-encoding", "identity").strip().lower()
+        if codificacao not in ("", "identity", "gzip", "x-gzip", "deflate"):
+            raise DestinoProibido("usa uma compressão que não leio")
+        zip_ = None if codificacao in ("", "identity") else zlib.decompressobj(47)
+        corpo = bytearray()
+        async for parte in resposta.aiter_raw():
+            try:
+                corpo += zip_.decompress(parte, limite - len(corpo)) if zip_ else parte
+            except zlib.error as erro:
+                raise DestinoProibido("a compressão da página está com defeito") from erro
+            if len(corpo) >= limite:
                 break
-        return b"".join(partes)[: self._limites.bytes_por_pagina]
+        return bytes(corpo[:limite])
 
     @staticmethod
     def _codificacao(resposta: httpx.Response) -> str:
@@ -151,7 +174,7 @@ async def _le_robots(navegador: _Navegador, url: str) -> RobotFileParser:
     endereco = urljoin(url, "/robots.txt")
     try:
         resposta = await navegador.busca(endereco, origem(url))
-    except (httpx.HTTPError, DestinoProibido, ValueError):
+    except (httpx.HTTPError, TimeoutError, DestinoProibido, ValueError):
         robots.parse([])
         return robots
     if resposta.status >= 500:  # RFC 9309: erro do servidor significa acesso negado
@@ -165,7 +188,7 @@ def _evento(pagina: Pagina) -> dict[str, Any]:
     return {"tipo": "pagina", **como_dict(pagina), "url": oculta(pagina.url)}
 
 
-async def varre(url: str, limites: Limites | None = None) -> AsyncIterator[dict[str, Any]]:
+async def varre(url: str, limites: Limites | None = None) -> AsyncGenerator[dict[str, Any], None]:
     limites = limites or Limites()
     inicio = time.monotonic()
     navegador = _Navegador(limites)
@@ -192,7 +215,7 @@ async def varre(url: str, limites: Limites | None = None) -> AsyncIterator[dict[
                 return Pagina(alvo, "ignorada", "bloqueada pelo robots.txt")
             try:
                 return await navegador.busca(alvo, casa)
-            except httpx.TimeoutException:
+            except (httpx.TimeoutException, TimeoutError):
                 return Pagina(alvo, "erro", "demorou demais para responder")
             except (httpx.HTTPError, httpx.InvalidURL):
                 return Pagina(alvo, "erro", "não respondeu")

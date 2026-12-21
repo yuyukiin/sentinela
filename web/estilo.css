@@ -240,11 +240,9 @@ h1 { font-weight: 900; font-size: clamp(62px, 8.6vw, 142px); line-height: 0.82; 
 .cuidados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 44px; margin-top: 52px; }
 .cuidados strong { display: block; margin-bottom: 4px; font: 700 23px/1.1 Spartan; letter-spacing: -0.025em; }
 
-/* No computador */
-.computador { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); align-items: center; gap: 34px 5vw; padding: 100px var(--margem); }
-.computador p { margin: 20px 0 26px; max-width: 34em; }
-.computador pre { padding: 28px; border-radius: 17px; background: #14211e; color: #eaf3f0; font: 400 15.5px/1.7 var(--mono); overflow-x: auto; }
-.computador i { color: #9dbdb0; font-style: normal; }
+/* Como funciona */
+.aberto { padding: 100px var(--margem); }
+.aberto p { margin: 20px 0 26px; max-width: 36em; }
 .codigo { display: inline-block; padding: 14px 24px 12px; border-radius: 12px; background: var(--botao); color: var(--botao-texto); font: 700 20px/1 Spartan; text-decoration: none; }
 .codigo:hover { background: var(--coral); color: #14211e; }
 .rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; padding: 28px var(--margem) 36px; border-top: 1.5px solid var(--risco); font-size: 16px; }
@@ -259,7 +257,7 @@ dialog textarea { width: 100%; margin: 16px 0; padding: 14px; border: 1.5px soli
 @media (max-width: 1000px) {
   .niveis { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
   .niveis article:nth-child(n) { min-height: 0; }
-  .cuidados, .computador { grid-template-columns: minmax(0, 1fr); }
+  .cuidados { grid-template-columns: minmax(0, 1fr); }
   .achado { grid-template-columns: minmax(0, 1fr); }
   .valores { grid-column: 1; }
   .ave { right: -70px; }
@@ -275,9 +273,8 @@ dialog textarea { width: 100%; margin: 16px 0; padding: 14px; border: 1.5px soli
   .linha-url button { padding-inline: 20px; }
   .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hastes { height: 190px; }
-  .relatorio, .procura, .computador { padding-block: 60px; }
+  .relatorio, .procura, .aberto { padding-block: 60px; }
   .achado { padding: 20px; }
-  .computador pre { padding: 18px; font-size: 13.5px; }
 }
 @media (max-width: 480px) {
   .niveis { grid-template-columns: minmax(0, 1fr); }
@@ -288,7 +285,7 @@ dialog textarea { width: 100%; margin: 16px 0; padding: 14px; border: 1.5px soli
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media print {
-  .topo, .campo, .procura, .computador, .rodape, .exporta, .filtros, .mapa, .parar { display: none !important; }
+  .topo, .campo, .procura, .aberto, .rodape, .exporta, .filtros, .mapa, .parar { display: none !important; }
   body { background: #fff; color: #000; }
   .relatorio { padding: 0; }
   .achado { break-inside: avoid; border: 1px solid #999; }

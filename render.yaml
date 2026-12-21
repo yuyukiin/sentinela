@@ -1,9 +1,11 @@
 services:
   - type: web
-    name: sentinela
+    name: sentinela-yuyukiin
     runtime: docker
     plan: free
     healthCheckPath: /api/saude
     envVars:
       - key: SENTINELA_PUBLICO
         value: "1"
+      - key: SENTINELA_ORIGENS
+        value: https://yuyukiin.github.io

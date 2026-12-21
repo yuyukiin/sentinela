@@ -8,6 +8,7 @@
       name="description"
       content="Mande o link do seu site e receba um relatório dos dados sensíveis expostos: CPF, e-mail, telefone, senhas e chaves de API."
     />
+    <meta name="servidor" content="https://sentinela-yuyukiin.onrender.com/" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="fontes/league-spartan.woff2" as="font" type="font/woff2" crossorigin />
@@ -27,7 +28,7 @@
       <a class="marca" href="#inicio"><img src="favicon.svg" alt="" width="34" height="34" />Sentinela</a>
       <nav aria-label="Principal">
         <a href="#procura">O que ele procura</a>
-        <a href="#computador">Usar no computador</a>
+        <a href="#como">Como funciona</a>
         <a class="volta" href="https://yuyukiin.github.io/#projetos">Portfólio</a>
         <button type="button" id="tema" aria-label="Trocar entre dia e noite">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
@@ -199,23 +200,13 @@
         </div>
       </section>
 
-      <section class="computador" id="computador">
-        <div>
-          <h2>Qualquer site, no seu computador</h2>
-          <p>
-            O navegador só deixa esta página ler sites que liberam o acesso, como os do GitHub Pages.
-            Com o Sentinela instalado, a leitura é feita pelo Python e vale para qualquer site público.
-          </p>
-          <a class="codigo" href="https://github.com/yuyukiin/sentinela">Ver o código</a>
-        </div>
-        <pre tabindex="0"><code><i># instala</i>
-pip install git+https://github.com/yuyukiin/sentinela
-
-<i># abre esta mesma página em http://localhost:8000</i>
-sentinela --servidor
-
-<i># ou direto no terminal, com relatório em CSV</i>
-sentinela meusite.com.br --autorizado --saida relatorio.csv</code></pre>
+      <section class="aberto" id="como">
+        <h2>Funciona aqui mesmo</h2>
+        <p>
+          Você cola o link e um servidor lê as páginas públicas do site, até 30 arquivos por vez.
+          Não precisa instalar nada, e o relatório não fica guardado.
+        </p>
+        <a class="codigo" href="https://github.com/yuyukiin/sentinela">Ver o código</a>
       </section>
     </main>
 

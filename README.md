@@ -2,7 +2,7 @@
 
 Mande o link do seu site e receba um relatório dos dados sensíveis que ficaram expostos: CPF, e-mail, telefone, número de cartão, senhas e chaves de API, por nível de risco.
 
-**Página:** https://yuyukiin.github.io/sentinela/
+**Página:** https://yuyukiin.github.io/sentinela/ (lê qualquer site público, sem instalar nada)
 
 > Use só em sites seus ou com autorização de quem é dono.
 
@@ -25,6 +25,8 @@ Dado sensível vaza por descuido: uma senha em comentário HTML, uma planilha de
 | Baixo | e-mail, telefone, CNPJ |
 
 ## Como rodar
+
+Para usar, basta a página. Rodar no computador serve para sites locais, CI e desenvolvimento.
 
 Precisa de Python 3.11 ou mais novo. Os comandos são os mesmos no PowerShell.
 
@@ -50,19 +52,31 @@ pytest
 
 ### Colocar o servidor no ar
 
-O `Dockerfile` e o `render.yaml` sobem o modo público, que bloqueia endereços de rede interna e limita as varreduras por minuto (`SENTINELA_LIMITE_POR_MINUTO`, `SENTINELA_TOTAL_POR_MINUTO`).
+O `Dockerfile` e o `render.yaml` sobem o modo público no plano gratuito do Render. A página do GitHub Pages chama o endereço que está em `<meta name="servidor">`.
+
+| Variável | Padrão | O que controla |
+|---|---|---|
+| `SENTINELA_PUBLICO` | | `1` liga os limites e bloqueia a rede interna |
+| `SENTINELA_ORIGENS` | | sites que podem chamar a API (CORS), separados por espaço |
+| `SENTINELA_LIMITE_POR_MINUTO` | 4 | varreduras por visitante |
+| `SENTINELA_SITE_POR_MINUTO` | 3 | varreduras do mesmo site, por qualquer visitante |
+| `SENTINELA_TOTAL_POR_MINUTO` | 30 | varreduras no total |
+| `SENTINELA_SIMULTANEAS` | 3 | varreduras ao mesmo tempo |
+| `SENTINELA_FILA` | 6 | varreduras esperando vaga |
 
 ## Decisões técnicas
 
 - **O relatório não vaza de novo.** O valor original não sai do detector: tela, JSON, CSV e endereços recebem só a versão mascarada.
 - **Leitura passiva.** Só visita o que está ligado ao site, obedece ao `robots.txt`, se identifica no `User-Agent` e nunca testa uma senha ou chave encontrada.
-- **Proteção contra SSRF.** O nome é resolvido uma vez, o IP é conferido e a conexão usa esse mesmo IP. Cada redirecionamento passa pela mesma conferência.
+- **Proteção contra SSRF.** O nome é resolvido uma vez, o IP é conferido e a conexão usa esse mesmo IP. Cada redirecionamento passa pela mesma conferência, e o servidor público só usa as portas 80 e 443.
+- **Respostas hostis.** Tamanho e tempo têm teto por arquivo, e a descompressão para no teto, então um arquivo-bomba não enche a memória.
 - **Uma fonte de regras, dois motores.** O navegador e o Python leem o mesmo `regras.json`. Um teste com textos aleatórios exige que os dois achem exatamente as mesmas coisas.
 - **Eventos em NDJSON.** A API entrega um evento por linha conforme lê, e a tela acompanha.
 
 ## Limites
 
-- A página publicada não tem servidor: quem lê é o navegador, e ele só alcança sites que liberam o acesso (CORS), como os do GitHub Pages. Para os outros, rode no computador.
+- O servidor gratuito dorme após 15 minutos sem uso, e a primeira varredura espera cerca de um minuto. Sites que liberam CORS são lidos direto pelo navegador, sem espera.
+- Alguns sites bloqueiam robôs ou servidores de nuvem. O Sentinela mostra a recusa e não tenta contornar.
 - Não executa JavaScript. Conteúdo que só aparece depois de carregar fica de fora, assim como páginas com login, PDFs e imagens.
 - Relatório limpo não é garantia de site seguro. É uma checagem de exposição, não um teste de invasão.
 

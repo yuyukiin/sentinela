@@ -1,10 +1,10 @@
-// Varredura feita pelo próprio navegador. Serve para sites que liberam leitura por outras
-// origens (CORS), como os do GitHub Pages. Com o servidor do Sentinela, qualquer site funciona.
+// O navegador só lê sites que liberam outras origens (CORS); o servidor lê qualquer site público.
 
-const LIMITE = 20;
+const LIMITE = 30;
 const PROFUNDIDADE = 3;
 const PRAZO = 15_000;
 const TAMANHO = 2_000_000;
+const ESPERA_DO_SERVIDOR = 120_000;
 const BINARIOS =
   /\.(?:png|jpe?g|gif|webp|avif|svg|ico|bmp|mp[34]|webm|ogg|wav|mov|pdf|zip|gz|rar|7z|exe|dmg|woff2?|ttf|otf|eot|docx?|xlsx?|pptx?|css)$/i;
 
@@ -182,9 +182,50 @@ export async function* varreNoNavegador(endereco, detector, sinal) {
   yield { tipo: "fim", lidas, restantes: fila.length, segundos };
 }
 
+const responde = (base, sinal) =>
+  fetch(`${base}api/saude`, { signal: sinal }).then(
+    (r) => r.ok && (r.headers.get("content-type") ?? "").includes("json"),
+    () => false,
+  );
+
+/** Servidor que faz a leitura. O plano gratuito dorme sem uso e demora para acordar. */
+export class Servidor {
+  #despertar = null;
+  acordado = false;
+
+  constructor(base) {
+    this.base = base;
+  }
+
+  /** Usa o servidor que entregou a página, se houver, ou o endereço remoto. */
+  static async acha(remoto) {
+    const servidor = new Servidor(remoto);
+    if (await responde("", AbortSignal.timeout(PRAZO))) {
+      servidor.base = "";
+      servidor.acordado = true;
+    }
+    return servidor;
+  }
+
+  acorda() {
+    this.#despertar ??= this.#insiste().finally(() => (this.#despertar = null));
+    return this.#despertar;
+  }
+
+  async #insiste() {
+    const fim = performance.now() + ESPERA_DO_SERVIDOR;
+    while (performance.now() < fim) {
+      this.acordado = await responde(this.base, AbortSignal.timeout(ESPERA_DO_SERVIDOR / 2));
+      if (this.acordado) return true;
+      await new Promise((segue) => setTimeout(segue, 3000));
+    }
+    return false;
+  }
+}
+
 /** Pede a varredura ao servidor e repassa os eventos conforme chegam. */
-export async function* varreNoServidor(url, sinal) {
-  const resposta = await fetch("api/varreduras", {
+export async function* varreNoServidor(base, url, sinal) {
+  const resposta = await fetch(`${base}api/varreduras`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ url, autorizado: true }),

@@ -1,5 +1,10 @@
+import gzip
 import json
+import os
+import subprocess
+import sys
 import threading
+from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
@@ -31,6 +36,13 @@ class _Site(BaseHTTPRequestHandler):
             self.send_response(302)
             self.send_header("Location", "http://localhost:1/interno")
             self.end_headers()
+            return
+        if self.path == "/bomba":
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
+            self.send_header("Content-Encoding", "gzip")
+            self.end_headers()
+            self.wfile.write(gzip.compress(b"529.982.247-25 " + b"0" * 50_000_000))
             return
         status, tipo, corpo = PAGINAS.get(self.path, (404, "text/html", "nada"))
         self.send_response(status)
@@ -128,11 +140,65 @@ def test_modo_publico_limita_e_protege(site, monkeypatch):
     monkeypatch.setattr(api, "PUBLICO", True)
     api._pedidos.clear()
     cliente = TestClient(api.app)
-    pedido = {"url": site.url, "autorizado": True}
+    resposta = cliente.post("/api/varreduras", json={"url": site.url, "autorizado": True})
+    assert "portas 80 e 443" in resposta.text and not site.pedidos
+    pedido = {"url": "http://localhost/", "autorizado": True}
     resposta = cliente.post("/api/varreduras", json=pedido)
     assert "rede interna" in resposta.text and not site.pedidos
     codigos = [cliente.post("/api/varreduras", json=pedido).status_code for _ in range(5)]
     assert codigos[-1] == 429
+
+
+async def test_descompressao_para_no_limite(site):
+    limites = Limites(permite_local=True, pausa=0, bytes_por_pagina=1000)
+    relatorio = await monta(varre(f"{site.url}bomba", limites))
+    assert relatorio["paginas"][0]["tamanho"] == 1000
+    assert [a["regra"] for a in relatorio["achados"]] == ["cpf"]
+
+
+async def test_portas_fora_da_lista_sao_recusadas(site):
+    limites = Limites(permite_local=True, portas=frozenset({80, 443}))
+    with pytest.raises(DestinoProibido, match="portas"):
+        await monta(varre(site.url, limites))
+    assert not site.pedidos
+
+
+def test_limites_por_visitante_e_por_site(monkeypatch):
+    monkeypatch.setattr(api, "PUBLICO", True)
+    api._pedidos.clear()
+    cliente = TestClient(api.app)
+
+    def pede(ip, site):
+        cabecalhos = {"True-Client-IP": ip, "X-Forwarded-For": "9.9.9.9"}
+        corpo = {"url": f"http://{site}/", "autorizado": True}
+        return cliente.post("/api/varreduras", json=corpo, headers=cabecalhos).status_code
+
+    assert [pede("1.1.1.1", f"10.0.0.{n}") for n in range(5)] == [200] * 4 + [429]
+    assert pede("2.2.2.2", "10.0.1.1") == 200
+    assert [pede(f"3.3.3.{n}", "10.0.2.1") for n in range(4)] == [200] * 3 + [429]
+    assert not api._ativas
+
+
+def test_fila_cheia(monkeypatch):
+    monkeypatch.setattr(api, "PUBLICO", True)
+    api._pedidos.clear()
+    monkeypatch.setattr(api, "_ativas", Counter({"a": api.SIMULTANEAS + api.FILA}))
+    corpo = {"url": "a.test", "autorizado": True}
+    assert TestClient(api.app).post("/api/varreduras", json=corpo).status_code == 503
+
+
+def test_cors_so_para_a_origem_liberada():
+    codigo = (
+        "from sentinela.interfaces.api import app\nfrom fastapi.testclient import TestClient\n"
+        "for o in ('https://yuyukiin.github.io', 'https://outro.test'):\n"
+        "    r = TestClient(app).get('/api/saude', headers={'Origin': o})\n"
+        "    print(r.headers.get('access-control-allow-origin'))"
+    )
+    ambiente = os.environ | {"SENTINELA_ORIGENS": "https://yuyukiin.github.io"}
+    saida = subprocess.run(
+        [sys.executable, "-c", codigo], env=ambiente, capture_output=True, text=True
+    )
+    assert saida.stdout.split() == ["https://yuyukiin.github.io", "None"]
 
 
 def test_cli(site, tmp_path, capsys):

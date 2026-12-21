@@ -1,6 +1,12 @@
 import { plantaCapim } from "./capim.js";
 import { Detector } from "./detector.js";
-import { normalizaUrl, SemAcesso, varreNoNavegador, varreNoServidor } from "./varredura.js";
+import {
+  normalizaUrl,
+  SemAcesso,
+  Servidor,
+  varreNoNavegador,
+  varreNoServidor,
+} from "./varredura.js";
 
 const $ = (seletor) => document.querySelector(seletor);
 const NOMES = { critico: "Crítico", alto: "Alto", medio: "Médio", baixo: "Baixo" };
@@ -11,10 +17,7 @@ const ave = $("#ave");
 const capim = plantaCapim($("#capim"));
 const recado = $("#recado");
 const detector = fetch("regras.json").then(async (r) => new Detector(await r.json()));
-const servidor = fetch("api/saude").then(
-  (r) => r.ok && (r.headers.get("content-type") ?? "").includes("json"),
-  () => false,
-);
+const servidor = Servidor.acha($("meta[name=servidor]").content);
 
 let controle = null;
 let relatorio = null;
@@ -51,6 +54,9 @@ function avisa(texto, ruim = false, ...extras) {
   recado.replaceChildren(texto, ...extras);
 }
 
+// Quem chega ao campo vai varrer: o servidor já começa a acordar.
+$("#formulario").addEventListener("focusin", async () => (await servidor).acorda(), { once: true });
+
 $("#formulario").addEventListener("submit", (e) => {
   e.preventDefault();
   let url;
@@ -82,6 +88,36 @@ $("#exemplo").addEventListener("click", () => {
   varre(url);
 });
 
+/** Lê pelo navegador quando o site deixa, porque é imediato, e pelo servidor nos outros casos. */
+async function* eventosDe(url, sinal) {
+  const maquina = await servidor;
+  const daqui = new URL(url).origin === location.origin;
+  if (daqui || !maquina.acordado) {
+    try {
+      yield* varreNoNavegador(url, await detector, sinal);
+      return;
+    } catch (erro) {
+      if (!(erro instanceof SemAcesso)) throw erro;
+    }
+    avisa("Acordando o servidor. Depois de um tempo parado, isso leva cerca de um minuto…");
+    if (!(await maquina.acorda())) {
+      throw new SemAcesso("O servidor não respondeu. Tente de novo daqui a pouco.");
+    }
+    if (sinal.aborted) return;
+    avisa("Abrindo o site…");
+  }
+  try {
+    yield* varreNoServidor(maquina.base, url, sinal);
+  } catch (erro) {
+    // Falha de rede: o servidor pode ter dormido, então a próxima varredura confere de novo.
+    if (erro instanceof TypeError) {
+      maquina.acordado = false;
+      throw new Error("A conexão com o servidor caiu. Tente de novo.");
+    }
+    throw erro;
+  }
+}
+
 async function varre(url) {
   controle?.abort();
   const meu = (controle = new AbortController());
@@ -93,10 +129,7 @@ async function varre(url) {
   capim.sopra(2.6);
   relatorio = null;
   try {
-    const eventos = (await servidor)
-      ? varreNoServidor(url, signal)
-      : varreNoNavegador(url, await detector, signal);
-    for await (const evento of eventos) {
+    for await (const evento of eventosDe(url, signal)) {
       if (signal.aborted) return;
       recebe(evento);
     }
@@ -124,17 +157,14 @@ function falha(erro) {
   }
   const colar = cria("button", { type: "button" }, "colar o código da página");
   colar.addEventListener("click", abreColar);
-  avisa(
-    `${erro.message} Você pode `,
-    false,
-    colar,
-    " ou ",
-    cria("a", { href: "#computador" }, "usar o Sentinela no computador"),
-    ", que lê qualquer site público.",
-  );
+  avisa(`${erro.message} Se preferir, dá para `, false, colar, " agora mesmo.");
 }
 
 function recebe(evento) {
+  if (evento.tipo === "fila") {
+    avisa("Há outras varreduras na frente. A sua começa assim que uma terminar.");
+    return;
+  }
   if (evento.tipo === "inicio") {
     comeca(evento.url);
     return;
