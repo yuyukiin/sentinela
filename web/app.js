@@ -492,3 +492,23 @@ $("#exporta").addEventListener("click", (e) => {
   if (formato === "json") baixa("sentinela.json", emJson());
   if (formato === "csv") baixa("sentinela.csv", `\ufeff${emCsv()}`);
 });
+
+// Os links de navegação continuam disponíveis nas telas estreitas.
+const menu = $("#menu");
+function mostrarMenu(aberto) {
+  menu.setAttribute("aria-expanded", String(aberto));
+  menu.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+}
+menu.addEventListener("click", () => mostrarMenu(menu.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("click", (e) => {
+  if (!menu.contains(e.target)) mostrarMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    mostrarMenu(false);
+    menu.focus();
+  }
+});
+$(".topo").addEventListener("focusout", (e) => {
+  if (!$(".topo").contains(e.relatedTarget)) mostrarMenu(false);
+});

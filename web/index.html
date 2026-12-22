@@ -14,23 +14,28 @@
     <link rel="icon" sizes="32x32" type="image/png" href="favicon-32.png" />
     <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml" />
     <link rel="preload" href="fontes/league-spartan.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="estilo.css?v=3" />
+    <link rel="stylesheet" href="estilo.css?v=4" />
     <script>
       try {
         const tema = localStorage.getItem("sentinela-tema");
         if (tema) document.documentElement.dataset.tema = tema;
       } catch {}
     </script>
-    <script type="module" src="app.js"></script>
+    <script type="module" src="app.js?v=4"></script>
   </head>
   <body>
     <a class="pular" href="#url">Ir para o campo de link</a>
 
-    <header class="topo">
+    <header class="topo" id="inicio">
       <a class="marca" href="#inicio"><img src="favicon.svg?v=3" alt="" width="34" height="34" />Sentinela</a>
       <nav aria-label="Principal">
-        <a href="#procura">O que ele procura</a>
-        <a href="#como">Como funciona</a>
+        <button type="button" id="menu" aria-controls="secoes" aria-expanded="false" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div id="secoes">
+          <a href="#procura">O que ele procura</a>
+          <a href="#como">Como funciona</a>
+        </div>
         <a class="volta" href="https://yuyukiin.github.io/#projetos">Portfólio</a>
         <button type="button" id="tema" aria-label="Trocar entre dia e noite">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
@@ -39,29 +44,9 @@
     </header>
 
     <main>
-      <section class="campo" id="inicio">
-        <svg class="paisagem" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <defs>
-            <radialGradient id="halo">
-              <stop stop-color="var(--astro)" stop-opacity=".68" />
-              <stop offset="1" stop-color="var(--astro)" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="luz" x2="0" y2="1">
-              <stop stop-color="#fff9d6"/><stop offset="1" stop-color="var(--astro)"/>
-            </linearGradient>
-            <path id="voo" d="M-24 -9Q-9 -10 0 0Q8 -13 24 -15Q7 -7 0 6Q-9 -5 -24 -9" />
-          </defs>
-          <circle cx="1160" cy="348" r="526" fill="url(#halo)"/>
-          <circle cx="1160" cy="348" r="243" fill="url(#luz)" />
-          <g fill="var(--serra-3)" opacity=".66">
-            <use href="#voo" transform="translate(860 171) rotate(-12) scale(.72)"/>
-            <use href="#voo" transform="translate(815 200) rotate(8) scale(.45)"/>
-            <use href="#voo" transform="translate(903 200) rotate(-5) scale(.4)"/>
-          </g>
-          <g class="nuvens">
-            <path d="M1290 150h270M1220 172h250M1400 194h200" />
-
-          </g>
+      <section class="campo">
+        <div class="firmamento" aria-hidden="true"></div>
+        <svg class="paisagem" viewBox="0 500 1600 400" preserveAspectRatio="none" aria-hidden="true">
           <path fill="var(--serra-1)" opacity=".48" d="M0 536Q282 460 590 548T1080 505Q1150 495 1330 527T1600 500V810H0Z"/>
           <path class="serra-1" d="M0 600C180 540 330 540 520 590 700 636 860 560 1060 552 1260 544 1420 600 1600 570V900H0Z" />
           <path class="serra-2" d="M0 690C220 620 420 640 640 684 860 728 1040 640 1250 636 1400 634 1500 664 1600 650V900H0Z" />
@@ -101,6 +86,10 @@
             <clipPath id="corte-aberta"><path d="M0 0C-16 -120 34 -260 170 -372 196 -250 190 -110 96 16Z" /></clipPath>
           </defs>
 
+          <g aria-hidden="true" fill="var(--serra-3)" opacity=".76">
+            <path id="voo" transform="translate(62 98) rotate(-12) scale(.72)" d="M-24 -9Q-9 -10 0 0Q8 -13 24 -15Q7 -7 0 6Q-9 -5 -24 -9"/>
+            <path transform="translate(105 121) scale(.46)" d="M-24 -9Q-9 -10 0 0Q8 -13 24 -15Q7 -7 0 6Q-9 -5 -24 -9"/>
+          </g>
           <g class="grito">
             <path d="M92 150A110 110 0 0 0 92 300" />
             <path d="M58 122A156 156 0 0 0 58 328" />
@@ -172,10 +161,12 @@
             <path class="de-cima" style="fill:#772d28" d="M164 204Q178 198 182 202Q174 206 164 204"/>
             <path fill="none" stroke="#f8eacc" stroke-width="2.3" stroke-linecap="round" d="M255 160Q281 149 306 174M272 162Q292 161 305 180" opacity=".65"/>
             <path fill="none" stroke="#546562" stroke-width="2.2" stroke-linecap="round" d="M265 222Q275 229 284 229M267 231Q279 239 300 235M275 243Q286 248 297 246"/>
+            <g class="olho">
             <circle cx="236" cy="196" r="19" fill="#391f21"/>
             <circle class="anel" cx="236" cy="196" r="16.8" />
             <circle class="preto" cx="234" cy="196" r="10" />
             <circle class="branco" cx="230" cy="192" r="3.2" />
+            </g>
           </g>
 
           <g class="aberta frente">
