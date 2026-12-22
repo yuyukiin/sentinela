@@ -10,9 +10,11 @@
     />
     <meta name="servidor" content="https://sentinela-yuyukiin.onrender.com/" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" sizes="32x32" type="image/png" href="favicon-32.png" />
+    <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml" />
     <link rel="preload" href="fontes/league-spartan.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="estilo.css" />
+    <link rel="stylesheet" href="estilo.css?v=3" />
     <script>
       try {
         const tema = localStorage.getItem("sentinela-tema");
@@ -25,7 +27,7 @@
     <a class="pular" href="#url">Ir para o campo de link</a>
 
     <header class="topo">
-      <a class="marca" href="#inicio"><img src="favicon.svg" alt="" width="34" height="34" />Sentinela</a>
+      <a class="marca" href="#inicio"><img src="favicon.svg?v=3" alt="" width="34" height="34" />Sentinela</a>
       <nav aria-label="Principal">
         <a href="#procura">O que ele procura</a>
         <a href="#como">Como funciona</a>
@@ -39,11 +41,28 @@
     <main>
       <section class="campo" id="inicio">
         <svg class="paisagem" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <circle class="astro" cx="1130" cy="330" r="250" />
+          <defs>
+            <radialGradient id="halo">
+              <stop stop-color="var(--astro)" stop-opacity=".68" />
+              <stop offset="1" stop-color="var(--astro)" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="luz" x2="0" y2="1">
+              <stop stop-color="#fff9d6"/><stop offset="1" stop-color="var(--astro)"/>
+            </linearGradient>
+            <path id="voo" d="M-24 -9Q-9 -10 0 0Q8 -13 24 -15Q7 -7 0 6Q-9 -5 -24 -9" />
+          </defs>
+          <circle cx="1160" cy="348" r="526" fill="url(#halo)"/>
+          <circle cx="1160" cy="348" r="243" fill="url(#luz)" />
+          <g fill="var(--serra-3)" opacity=".66">
+            <use href="#voo" transform="translate(860 171) rotate(-12) scale(.72)"/>
+            <use href="#voo" transform="translate(815 200) rotate(8) scale(.45)"/>
+            <use href="#voo" transform="translate(903 200) rotate(-5) scale(.4)"/>
+          </g>
           <g class="nuvens">
             <path d="M1290 150h270M1220 172h250M1400 194h200" />
-            <path d="M790 118h150M740 140h160" />
+
           </g>
+          <path fill="var(--serra-1)" opacity=".48" d="M0 536Q282 460 590 548T1080 505Q1150 495 1330 527T1600 500V810H0Z"/>
           <path class="serra-1" d="M0 600C180 540 330 540 520 590 700 636 860 560 1060 552 1260 544 1420 600 1600 570V900H0Z" />
           <path class="serra-2" d="M0 690C220 620 420 640 640 684 860 728 1040 640 1250 636 1400 634 1500 664 1600 650V900H0Z" />
           <g class="curvas">
@@ -55,6 +74,28 @@
 
         <svg class="ave" id="ave" viewBox="0 0 760 800" role="img" aria-label="Um quero-quero de pé no campo, olhando para o texto">
           <defs>
+            <linearGradient id="manto" x1=".2" x2=".6" y2="1">
+              <stop stop-color="#d2c49d"/><stop offset=".36" stop-color="var(--pena)"/><stop offset="1" stop-color="#454540"/>
+            </linearGradient>
+            <linearGradient id="pluma" x1="0" y1="0" x2=".8" y2="1">
+              <stop stop-color="#c3c681"/><stop offset=".34" stop-color="#508971"/><stop offset=".67" stop-color="#216461"/><stop offset="1" stop-color="#313651"/>
+            </linearGradient>
+            <linearGradient id="irisada" x1=".2" y1="0" x2=".6" y2="1">
+              <stop stop-color="#242c44"/><stop offset=".5" stop-color="#8b5b85"/><stop offset="1" stop-color="#41334e"/>
+            </linearGradient>
+            <radialGradient id="coroa" cx=".23" cy=".12" r=".95">
+              <stop stop-color="#eee8d1"/><stop offset=".6" stop-color="var(--cabeca)"/><stop offset="1" stop-color="#697777"/>
+            </radialGradient>
+            <linearGradient id="peito" x2=".8" y2="1">
+              <stop stop-color="#36464a"/><stop offset=".5" stop-color="var(--preto)"/><stop offset="1" stop-color="#090e18"/>
+            </linearGradient>
+            <linearGradient id="ventre" x1=".25" x2=".54" y2="1">
+              <stop stop-color="var(--branco)"/><stop offset=".68" stop-color="#fffbe9"/><stop offset="1" stop-color="var(--barriga)"/>
+            </linearGradient>
+            <linearGradient id="bico-luz" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#ff9965"/><stop offset=".7" stop-color="var(--coral)"/><stop offset="1" stop-color="#92251f"/>
+            </linearGradient>
+            <path id="pena" d="M0 0Q45 -2 118 24Q45 36 0 0" />
             <clipPath id="corte-corpo"><path id="contorno-corpo" d="M206 262C158 330 164 442 252 500 344 560 492 530 668 452 590 402 500 330 420 286 368 256 336 240 312 214Z" /></clipPath>
             <clipPath id="corte-asa"><path d="M322 292C420 270 540 344 700 462 560 490 424 486 350 424 298 380 288 322 322 292Z" /></clipPath>
             <clipPath id="corte-aberta"><path d="M0 0C-16 -120 34 -260 170 -372 196 -250 190 -110 96 16Z" /></clipPath>
@@ -85,39 +126,56 @@
             <path class="cauda" d="M600 436 742 470 730 492 620 482Z" />
             <path class="cauda-ponta" d="M690 457 742 470 730 492 676 486Z" />
             <g clip-path="url(#corte-corpo)">
-              <path class="branco" d="M100 180H760V600H100Z" />
-              <path class="barriga" d="M200 560C330 580 520 540 690 452V620H200Z" />
-              <path class="preto" d="M120 200H340C330 270 326 330 300 384 268 420 210 416 150 380Z" />
+              <path fill="url(#ventre)" d="M100 180H760V600H100Z" />
+              <path class="barriga" d="M180 440Q315 561 640 427L704 474V582H180Z" />
+              <path fill="url(#peito)" d="M120 200H340C330 270 326 330 300 384 268 420 210 416 150 380Z" />
               <path class="dorso" d="M300 220C440 250 580 360 680 440V470C560 462 430 440 360 392 326 366 312 320 300 220Z" />
               <path class="nuca" d="M296 200H380C400 240 404 280 396 316 370 334 336 340 318 330 304 300 300 250 296 200Z" />
             </g>
             <g class="fechada">
               <g clip-path="url(#corte-asa)">
                 <path class="dorso" d="M270 240H720V520H270Z" />
-                <path class="bronze" d="M280 260C350 250 420 290 462 330 420 372 350 372 296 340Z" />
-                <path class="roxo" d="M300 330C360 372 430 366 478 344L506 370C440 408 360 408 306 372Z" />
-                <g class="riscas"><path d="M330 414C430 440 560 420 700 440" /><path d="M340 432C440 458 560 440 700 452" /><path d="M360 450C450 474 570 460 700 464" /></g>
-                <path class="preto" d="M560 372 720 470 700 500 540 478C590 450 590 410 560 372Z" />
-                <path class="fio-branco" d="M548 374C578 410 576 448 528 480" />
+                <path fill="url(#peito)" d="M420 348L720 410V511H452Z"/>
+                <g stroke="#fff4d2" stroke-opacity=".32" stroke-width="1.4">
+                  <use href="#pena" fill="url(#manto)" transform="translate(336 420) rotate(1) scale(2.55 1.9)"/>
+                  <use href="#pena" fill="url(#manto)" transform="translate(328 395) rotate(1) scale(2.62 2.17)"/>
+                  <use href="#pena" fill="url(#manto)" transform="translate(322 368) rotate(1) scale(2.54 2.42)"/>
+                  <use href="#pena" fill="url(#manto)" transform="translate(340 349) rotate(1) scale(2.18 2.34)"/>
+                  <use href="#pena" fill="url(#manto)" transform="translate(366 322) rotate(3) scale(1.88 2.22)"/>
+                </g>
+                <path fill="url(#irisada)" d="M284 306Q372 278 495 363Q403 424 296 369Z"/>
+                <path fill="url(#pluma)" d="M284 245Q410 254 481 339Q400 390 288 336Z"/>
+                <g fill="none" stroke="#eade9d" stroke-width="1.6" opacity=".52">
+                  <path d="M306 314Q356 367 465 332M316 299Q358 342 448 324M336 292Q370 320 435 315"/>
+                  <path d="M322 352Q382 384 468 352M338 368Q404 389 460 370"/>
+                </g>
+                <path fill="#fff6d9" d="M308 316Q328 262 435 298Q327 242 308 316"/>
+                <path fill="var(--branco)" d="M522 352Q592 410 526 491L546 491Q602 411 536 358Z"/>
+                <path fill="var(--preto)" d="M537 354Q600 422 540 491L721 498L720 393Z"/>
+                <path fill="none" stroke="#687275" stroke-width="2" d="M575 406L693 463M578 427L659 466M572 449L625 473"/>
               </g>
               <path class="esporao" d="M306 372 268 392 302 396Z" />
             </g>
           </g>
 
           <g class="cabeca" id="cabeca">
-            <path class="preto penacho" d="M300 170C370 158 430 128 484 78 460 148 396 192 312 204Z" />
-            <path class="preto penacho fino" d="M304 182C372 180 424 166 476 138 440 184 380 210 314 214Z" />
+            <path class="preto penacho" d="M295 159C370 161 418 143 486 91Q430 173 309 185Z" />
+            <path class="preto penacho fino" d="M302 169Q401 183 464 141Q399 196 309 193Z" />
             <circle class="cinza" cx="262" cy="206" r="70" />
             <path class="preto" d="M262 136C206 136 188 176 190 212 192 250 206 268 206 268L276 276C252 262 236 244 234 214 232 180 244 156 262 136Z" />
             <path class="branco" d="M262 136C244 156 232 180 234 214 236 244 248 256 262 267L268 264C254 250 246 234 244 212 242 180 254 156 274 138Z" />
             <g class="bico">
-              <path class="de-cima" d="M200 186 84 214 196 218Z" />
-              <path class="de-baixo" d="M196 214 92 216 200 236Z" />
-              <path class="ponta de-cima" d="M118 205.8 84 214 118 215.300Z" />
+              <path class="de-cima" d="M202 184Q178 199 121 207L86 216Q148 209 197 216Z" />
+              <path class="de-baixo" d="M196 215Q150 211 91 217Q159 218 200 233Z" />
+              <path class="ponta de-cima" d="M124 206Q93 211 84 217L126 213Z" />
             </g>
-            <circle class="anel" cx="236" cy="196" r="21" />
-            <circle class="preto" cx="234" cy="196" r="10.5" />
-            <circle class="branco" cx="230" cy="192" r="3.6" />
+            <path class="de-cima" style="fill:#772d28" d="M164 204Q178 198 182 202Q174 206 164 204"/>
+            <path fill="none" stroke="#f8eacc" stroke-width="2.3" stroke-linecap="round" d="M255 160Q281 149 306 174M272 162Q292 161 305 180" opacity=".65"/>
+            <path fill="none" stroke="#546562" stroke-width="2.2" stroke-linecap="round" d="M265 222Q275 229 284 229M267 231Q279 239 300 235M275 243Q286 248 297 246"/>
+            <circle cx="236" cy="196" r="19" fill="#391f21"/>
+            <circle class="anel" cx="236" cy="196" r="16.8" />
+            <circle class="preto" cx="234" cy="196" r="10" />
+            <circle class="branco" cx="230" cy="192" r="3.2" />
           </g>
 
           <g class="aberta frente">

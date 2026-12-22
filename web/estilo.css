@@ -111,8 +111,18 @@ code { font-family: var(--mono); }
 /* Campo */
 .campo { position: relative; display: grid; align-items: center; height: max(100svh, 700px); max-height: 1000px; padding: 84px var(--margem) 236px; background: var(--ceu); overflow: clip; }
 .paisagem { position: absolute; inset: 0; width: 100%; height: 100%; }
-.astro { fill: var(--astro); }
-.nuvens { stroke: var(--nuvem); stroke-width: 9; stroke-linecap: round; }
+.campo { background: linear-gradient(175deg, var(--ceu) 12%, color-mix(in srgb, var(--ceu), var(--astro) 17%) 72%); }
+.ave .cinza { fill: url(#coroa); }
+.ave .dorso { fill: url(#manto); }
+.ave .bronze { fill: url(#pluma); }
+.ave .bico .de-cima:not(.ponta) { fill: url(#bico-luz); }
+.ave .bico .de-baixo { fill: #bd4131; }
+.ave .pernas { stroke-width: 9; }
+@media (min-width: 761px) {
+  .campo .ave { height: min(82%, 54vw, 760px); right: 2.8vw; }
+  .campo .chamada { max-width: min(46vw, 610px); }
+}
+.nuvens { opacity: .62; stroke: var(--nuvem); stroke-width: 9; stroke-linecap: round; }
 .serra-1 { fill: var(--serra-1); } .serra-2 { fill: var(--serra-2); } .serra-3 { fill: var(--serra-3); }
 .curvas { fill: none; stroke: var(--curva); stroke-width: 3; opacity: 0.6; }
 .capim { position: absolute; left: 0; bottom: -2px; width: 100%; height: 240px; pointer-events: none; }
@@ -260,15 +270,18 @@ dialog textarea { width: 100%; margin: 16px 0; padding: 14px; border: 1.5px soli
   .cuidados { grid-template-columns: minmax(0, 1fr); }
   .achado { grid-template-columns: minmax(0, 1fr); }
   .valores { grid-column: 1; }
-  .ave { right: -70px; }
+
 }
 @media (max-width: 760px) {
   body { font-size: 17px; }
   .topo nav a:not(.volta) { display: none; }
-  .campo { height: auto; max-height: none; min-height: 100svh; align-items: start; padding: 96px var(--margem) 345px; }
-  .ave { right: -34px; bottom: 60px; height: 370px; }
+  .campo { height: auto; max-height: none; min-height: 100svh; align-items: start; padding: 88px var(--margem) 401px; }
+  .ave { right: 3vw; bottom: 42px; height: min(370px, 93vw); }
+  .paisagem { width: 740px; height: 420px; inset: auto calc(26vw - 204px) 0 auto; }
   .capim { height: 170px; }
   .nuvens { display: none; }
+  .chamada { min-width: 0; }
+  .linha-url button { flex-shrink: 0; }
   .linha-url input { font-size: 18px; padding: 12px; }
   .linha-url button { padding-inline: 20px; }
   .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }

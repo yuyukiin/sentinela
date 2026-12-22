@@ -2,7 +2,7 @@
 
 Mande o link do seu site e receba um relatório dos dados sensíveis que ficaram expostos: CPF, e-mail, telefone, número de cartão, senhas e chaves de API, por nível de risco.
 
-**Página:** https://yuyukiin.github.io/sentinela/ (lê qualquer site público, sem instalar nada)
+**Página:** https://yuyukiin.github.io/sentinela/ (sem instalação, sujeito às permissões de acesso do site)
 
 > Use só em sites seus ou com autorização de quem é dono.
 
